@@ -148,8 +148,8 @@ test('motion respeita prefers-reduced-motion e não esconde conteúdo sem JS', (
 
 test('contatos e links da marca', () => {
   assert.match(html, /https:\/\/refactorai\.gensprint\.com\.br\//, 'falta o link para o RefactorAI');
-  assert.match(html, /wa\.me\/5511965485574/);
-  assert.match(siteJs, /wa\.me\/5511965485574/);
+  assert.match(html, /wa\.me\/5511927974860/);
+  assert.match(siteJs, /wa\.me\/5511927974860/);
   assert.match(html, /mailto:contato@gensprintlabs\.com\.br/);
 });
 
