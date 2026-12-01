@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var WHATSAPP = 'https://wa.me/5511965485574?text=';
+  var WHATSAPP = 'https://wa.me/5511927974860?text=';
   var root = document.documentElement;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
