@@ -28,6 +28,7 @@ O trabalho da página: fazer o dono de um site antigo mandar a URL para um diagn
 
 ## Achados
 
+- **2026-12-01, site publicava o celular pessoal do dono como WhatsApp comercial.** Causa: o número pessoal entrou nos botões, no formulário, no rodapé, na 404, no JSON-LD e no `llms.txt` como canal da empresa; um lead (prospect 211 do RefactorAI) achou o site pelo link do e-mail do bot e chamou no pessoal. Regra: contato publicado é só o business (+55 11 92797-4860), definido em `site/js/site.js` e conferido por `tests/site.test.mjs`; número pessoal nunca entra em `site/`.
 - **2026-11-10, projeto fora do ar e link morto na vitrine.** Causa: o site listava a Ploxo como "no ar" (desligada desde 2026-08-14) e apontava para `github.com/gensprintlabs` (404); nada conferia os links externos. Regra: projeto só entra em "Projetos no ar" com a URL respondendo 200, e link externo novo é conferido com `curl` antes do commit.
 - **2026-11-10, `og:image` apontava para arquivo que nunca existiu.** Causa: o CloudFront devolve `index.html` com HTTP 200 para qualquer caminho inexistente (erro 403 mapeado para `/index.html`), então o `curl` parecia saudável. Regra: smoke test confere o `content-type`, não só o status. Corrigido em 2026-11-11: caminho inexistente responde 404 com `site/404.html`, e o smoke confere.
 - **2026-11-10, canônico no domínio que redireciona.** Causa: `canonical`, sitemap e JSON-LD usavam `gensprintlabs.com.br`, que responde 301 para `gensprint.com.br`. Regra: o domínio canônico é `gensprint.com.br`; o teste barra o outro.
